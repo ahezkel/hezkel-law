@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-45C1tmF79gcgyPu98s94/d5FB/OBibAmRYTmofvBLsk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-APRsn+aR97od9pN/AdZWuVOARY27nbB2kznV0u040Tc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>עו"ד ומגשר אמיר חזקאל | מקרקעין, חוזים, צוואות וייפוי כוח מתמשך</title>
@@ -25,6 +25,7 @@
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.75;overflow-x:clip}
   h1,h2,h3{font-family:var(--serif);line-height:1.2;text-wrap:balance}
   a{color:var(--navy-2);text-underline-offset:3px}
+  a[href^="mailto:"]{overflow-wrap:anywhere;word-break:break-word}
   :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
   .dark :focus-visible{outline-color:#ffcf99}
   .wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
@@ -39,7 +40,7 @@
   section{padding-block:clamp(3rem,7vw,5.5rem)}
   h2{font-size:clamp(1.75rem,3.6vw,2.5rem);margin:0 0 1rem}
   .intro{max-width:44rem;color:var(--muted);margin:0 0 2.5rem}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid transparent;font-family:var(--sans);font-size:1rem;cursor:pointer}
+  .btn{display:inline-flex;flex-wrap:wrap;text-align:center;max-width:100%;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid transparent;font-family:var(--sans);font-size:1rem;cursor:pointer}
   .btn svg{width:1.25rem;height:1.25rem;flex:none}
   .btn-gold{background:var(--gold-lt);color:var(--navy);border-color:var(--gold-lt)}
   .btn-gold:hover{background:#edd59e}
@@ -228,13 +229,16 @@
   .result{margin-top:1.25rem;padding:1rem 1.25rem;border-inline-start:4px solid var(--gold);background:var(--paper);border-radius:4px}
   .result[hidden]{display:none}
   .result p{margin:0 0 1rem}
+  .result .btn{width:100%}
+  .result .ttl{display:block;font-weight:700;margin-bottom:.25rem}
   @media (max-width:860px){.quiz-wrap{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:480px){.quiz .qb{padding:1.1rem}.result{padding:1rem}}
 </style>
 <section id="quiz" aria-labelledby="quiz-title">
   <div class="wrap quiz-wrap">
     <div>
             <h2 id="quiz-title"><span class="eyebrow">שאלון קצר</span><span class="sr-only"> – </span>איזה ייפוי כוח מתאים לכם?</h2>
-      <p class="intro">שלוש שאלות קצרות. בסופן תקבלו סיכום, ותוכלו לשלוח לי את התשובות בוואטסאפ. אחזור אליכם.</p>
+      <p class="intro">שלוש שאלות קצרות. הסיכום מתעדכן עם כל בחירה, ובסופו אפשר לשלוח לי את התשובות בוואטסאפ. אחזור אליכם.</p>
     </div>
     <form class="quiz" id="quizForm" novalidate>
       <div class="qh" aria-hidden="true">שלוש שאלות, פחות מדקה</div>
@@ -261,8 +265,10 @@
             <label><input type="radio" name="agent" value="עדיין מתלבט/ת"> עדיין מתלבטים</label>
           </div>
         </fieldset>
-        <button type="submit" class="btn btn-navy">לסיכום</button>
-        <div class="result" id="quizResult" hidden tabindex="-1"></div>
+        <div class="result" id="quizResult">
+          <p id="quizSummary" aria-live="polite"></p>
+          <a class="btn btn-navy" id="quizWa" href="https://wa.me/972546741908" rel="noopener">שליחת התשובות בוואטסאפ<span class="sr-only"> (נפתח באפליקציה חיצונית)</span></a>
+        </div>
       </div>
     </form>
   </div>
@@ -433,24 +439,20 @@
   });
 }
 {
-  const f=document.getElementById('quizForm'),r=document.getElementById('quizResult');
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
+  const f=document.getElementById('quizForm'),out=document.getElementById('quizSummary'),wa=document.getElementById('quizWa');
+  const update=()=>{
     const who=f.querySelector('input[name=who]:checked').value;
     const scope=[...f.querySelectorAll('input[name=scope]:checked')].map(i=>i.value);
     const agent=f.querySelector('input[name=agent]:checked').value;
-    const sc=scope.length?scope.join(', '):'עוד לא ידוע';
-    const msg='שלום, אשמח לפרטים על ייפוי כוח מתמשך. מיועד: '+who+'. עניינים: '+sc+'. מיופה כוח: '+agent+'.';
+    const sc=scope.length?scope.join(', '):'עוד לא נבחרו עניינים';
     const note=who==='לעצמי'?'':' חשוב לדעת: את ייפוי הכוח עורך ההורה או בן המשפחה עצמו, כשהוא כשיר, והוא זה שחותם עליו.';
-    r.textContent='';
-    const p=document.createElement('p');
-    p.textContent='סיכום: ייפוי כוח '+who+', בענייני '+sc+'. '+(agent==='יש לי מועמד'?'יש מועמד למיופה כוח.':'נבחר יחד את מיופה הכוח המתאים, ואפשר גם למנות מחליף.')+note;
-    const a=document.createElement('a');
-    a.className='btn btn-navy';a.rel='noopener';
-    a.href='https://wa.me/972546741908?text='+encodeURIComponent(msg);
-    a.textContent='שליחת התשובות בוואטסאפ';
-    r.append(p,a);r.hidden=false;r.focus();
-  });
+    out.textContent='סיכום: ייפוי כוח '+who+', בענייני '+sc+'. '+(agent==='יש לי מועמד'?'יש מועמד למיופה כוח.':'נבחר יחד את מיופה הכוח המתאים, ואפשר גם למנות מחליף.')+note;
+    const msg='שלום, אשמח לפרטים על ייפוי כוח מתמשך. מיועד: '+who+'. עניינים: '+sc+'. מיופה כוח: '+agent+'.';
+    wa.href='https://wa.me/972546741908?text='+encodeURIComponent(msg);
+  };
+  f.addEventListener('change',update);
+  f.addEventListener('submit',e=>e.preventDefault());
+  update();
 }
 </script>
 </body>
