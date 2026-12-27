@@ -33,6 +33,8 @@
   .skip:focus{top:1rem;outline:3px solid #ffcf99;outline-offset:3px}
   .eyebrow{display:flex;align-items:center;gap:.75rem;color:var(--gold);font-weight:700;font-size:.9375rem;margin:0 0 .5rem}
   .eyebrow::before{content:"";width:2rem;height:2px;background:currentColor}
+  h2 .eyebrow{font-family:var(--sans);font-size:.9375rem;line-height:1.75;margin-bottom:.5rem;text-wrap:initial}
+  h2.eyebrow{font-family:var(--sans);font-size:.9375rem;line-height:1.75}
   .dark .eyebrow{color:var(--gold-lt)}
   section{padding-block:clamp(3rem,7vw,5.5rem)}
   h2{font-size:clamp(1.75rem,3.6vw,2.5rem);margin:0 0 1rem}
@@ -176,8 +178,7 @@
 </style>
 <section id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <p class="eyebrow">תחומי עיסוק</p>
-    <h2 id="services-title">ליווי משפטי ברגעים שחשובים</h2>
+        <h2 id="services-title"><span class="eyebrow">תחומי עיסוק</span><span class="sr-only"> – </span>ליווי משפטי ברגעים שחשובים</h2>
     <p class="intro">עסקה בנכס, הסכם עסקי, צוואה או תכנון לעתיד. בכל תחום, אותה שיטה: להבין לעומק מה אתם צריכים, ולנסח מסמך שיעמוד במבחן גם בעוד שנים.</p>
     <ul class="services-grid" role="list">
       <li class="svc"><span class="si"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span><h3>מקרקעין</h3><p>ליווי בעסקאות מכר ורכישה של דירות, בדיקת המצב המשפטי של הנכס, ניסוח הסכמים ורישום.</p><ul><li>הסכמי מכר ורכישה של דירות</li><li>בדיקת המצב המשפטי של הנכס</li><li>רישום הערות אזהרה והעברת זכויות</li><li>הסכמי שכירות</li></ul></li>
@@ -202,8 +203,7 @@
 </style>
 <section id="poa-process" aria-labelledby="poa-title">
   <div class="wrap">
-    <p class="eyebrow">ייפוי כוח מתמשך</p>
-    <h2 id="poa-title">איך זה עובד, בארבעה שלבים</h2>
+        <h2 id="poa-title"><span class="eyebrow">ייפוי כוח מתמשך</span><span class="sr-only"> – </span>איך זה עובד, בארבעה שלבים</h2>
     <p class="intro">ייפוי כוח מתמשך נערך בפני עורך דין שעבר הכשרה של האפוטרופוס הכללי. כך נראה התהליך מהפגישה הראשונה ועד ההפקדה.</p>
     <ol class="steps">
       <li><h3>פגישת היכרות</h3><p>בירור הרצונות שלכם: מי יפעל בשמכם, באילו עניינים ובאילו תנאים.</p></li>
@@ -233,8 +233,7 @@
 <section id="quiz" aria-labelledby="quiz-title">
   <div class="wrap quiz-wrap">
     <div>
-      <p class="eyebrow">שאלון קצר</p>
-      <h2 id="quiz-title">איזה ייפוי כוח מתאים לכם?</h2>
+            <h2 id="quiz-title"><span class="eyebrow">שאלון קצר</span><span class="sr-only"> – </span>איזה ייפוי כוח מתאים לכם?</h2>
       <p class="intro">שלוש שאלות קצרות. בסופן תקבלו סיכום, ותוכלו לשלוח לי את התשובות בוואטסאפ. אחזור אליכם.</p>
     </div>
     <form class="quiz" id="quizForm" novalidate>
@@ -263,7 +262,7 @@
           </div>
         </fieldset>
         <button type="submit" class="btn btn-navy">לסיכום</button>
-        <div class="result" id="quizResult" hidden tabindex="-1" aria-live="polite"></div>
+        <div class="result" id="quizResult" hidden tabindex="-1"></div>
       </div>
     </form>
   </div>
@@ -272,8 +271,8 @@
 <style>
   #approach{background:var(--navy);color:#fff}
   .approach-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
-  .quote{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.35;margin:0;color:#fff;position:relative;padding-top:2.5rem}
-  .quote::before{content:"”";position:absolute;top:-1.5rem;inset-inline-start:0;font-size:6rem;color:var(--gold-lt);line-height:1}
+  .quote{margin-top:2.5rem!important;font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.35;margin:0;color:#fff;position:relative;padding-top:2.5rem}
+  .quote::before{content:"”" / "";position:absolute;top:-1.5rem;inset-inline-start:0;font-size:6rem;color:var(--gold-lt);line-height:1}
   .approach-text p{color:#ecdfec;margin:0 0 1rem}
   .principles{list-style:none;margin:clamp(2rem,5vw,3.5rem) 0 0;padding:clamp(2rem,4vw,3rem) 0 0;border-top:1px solid rgba(228,195,124,.35);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
   .principles h3{color:var(--gold-lt);font-size:1.25rem;margin:0 0 .4rem}
@@ -283,8 +282,8 @@
 <section id="approach" class="dark" aria-labelledby="approach-title">
   <div class="wrap approach-grid">
     <div>
-      <p class="eyebrow">דרך העבודה</p>
-      <h2 id="approach-title" class="quote">מסמך טוב נכתב בעיניים של מי שיצטרך להגן עליו בבית המשפט.</h2>
+      <h2 id="approach-title" class="eyebrow">דרך העבודה</h2>
+      <p class="quote">מסמך טוב נכתב בעיניים של מי שיצטרך להגן עליו בבית המשפט.</p>
     </div>
     <div class="approach-text">
       <p>רוב עבודתי היומיומית מתנהלת בבתי המשפט. היא מלמדת היכן הסכמים, צוואות וייפויי כוח נוטים להיכשל כשמישהו מנסה לתקוף אותם. את הניסיון הזה אני מביא לשלב הניסוח, כדי שהמסמך יעמוד במבחן גם בעוד שנים.</p>
@@ -312,8 +311,7 @@
 <section id="about" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <div>
-      <p class="eyebrow">אודות</p>
-      <h2 id="about-title">עו"ד ומגשר אמיר חזקאל</h2>
+            <h2 id="about-title"><span class="eyebrow">אודות</span><span class="sr-only"> – </span>עו"ד ומגשר אמיר חזקאל</h2>
       <p>אני עורך דין ומגשר, ועיקר עבודתי היומיומית היא ניהול הליכים אזרחיים בבתי המשפט. לצד הליטיגציה אני מלווה לקוחות פרטיים בעסקאות מקרקעין, בהסכמים, בצוואות ובייפויי כוח מתמשכים.</p>
       <p>הניסיון בבית המשפט מלמד היכן מסמכים נכשלים. זו הסיבה שאני מקדיש לשלב הניסוח את אותה תשומת לב שאני מקדיש לתיק בדיון.</p>
       <ul class="badges" role="list">
@@ -331,16 +329,15 @@
   details{background:var(--white);border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem}
   summary{cursor:pointer;padding:1.1rem 1.25rem;font-weight:700;min-height:44px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--paper-2);color:var(--navy);font-size:1.25rem;line-height:1}
-  details[open] summary::after{content:"−"}
+  summary::after{content:"+" / "";flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--paper-2);color:var(--navy);font-size:1.25rem;line-height:1}
+  details[open] summary::after{content:"−" / ""}
   details[open] summary{border-bottom:1px solid var(--line)}
   details .answer{padding:1rem 1.25rem}
   details .answer p{margin:0;color:var(--muted)}
 </style>
 <section id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <p class="eyebrow">שאלות נפוצות</p>
-    <h2 id="faq-title">שאלות שחוזרות בפגישות</h2>
+        <h2 id="faq-title"><span class="eyebrow">שאלות נפוצות</span><span class="sr-only"> – </span>שאלות שחוזרות בפגישות</h2>
     <div class="faq-list">
       <details>
         <summary>מה ההבדל בין ייפוי כוח מתמשך למינוי אפוטרופוס?</summary>
@@ -377,8 +374,7 @@
 </style>
 <section id="contact" class="dark" aria-labelledby="contact-title">
   <div class="wrap">
-    <p class="eyebrow">יצירת קשר</p>
-    <h2 id="contact-title">נתחיל בשיחה</h2>
+        <h2 id="contact-title"><span class="eyebrow">יצירת קשר</span><span class="sr-only"> – </span>נתחיל בשיחה</h2>
     <p class="intro">ספרו לי בקצרה במה מדובר, ואחזור אליכם לתיאום פגישה.</p>
     <ul class="contact-list" role="list">
       <li><span>טלפון:</span> <a href="tel:+972546741908">054-674-1908</a></li>
@@ -405,6 +401,7 @@
     body{padding-bottom:4.75rem}
   }
   @media print{header.site,.sticky,.quick,.skip{display:none}}
+  @media (max-width:760px){html{scroll-padding-bottom:6rem}}
 </style>
 <footer class="dark">
   <div class="wrap">
