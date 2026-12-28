@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ahezkel.github.io/hezkel-law/sitemap.xml
