@@ -49,7 +49,7 @@ footer{background:var(--plum-950);color:#eee8f5;padding:54px 0 32px;font-size:15
 .breadcrumbs a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px}
 .guide a{display:inline-flex;align-items:center;min-height:44px}
 .footer-links a{min-height:44px}
-.card-title{font-size:32px;margin:30px 0 14px;max-width:80%}
+.card-title{font-size:clamp(25px,3.1vw,32px);margin:30px 0 14px}
 .guide .card-title{font-size:31px;margin:0 0 11px;max-width:none}
 section[id],main[id],article[id]{scroll-margin-top:110px}
 .practice-row .num{color:#bfae8d}
