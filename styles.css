@@ -203,3 +203,15 @@ details[open] summary::after{transform:rotate(45deg)}
 .table-card tbody th,.table-card tbody td{padding:0;border-top:0}
 .table-card tbody th{width:auto;margin-bottom:3px}
 }
+
+/* Bottom triangles and gradient, 2027-01-01, per Amir: page end mirrors the hero.
+   Light at the top fading gradually to plum at the bottom, transparent gold
+   triangles in contact and footer. White cards unchanged, stage B not applied. */
+.contact{background:linear-gradient(180deg,var(--cream) 0%,#6b548c 18%,var(--plum800) 52%,var(--plum950) 100%);padding-block:58px 30px}
+.contact .label{color:var(--gold100)}
+.contact .tri{width:310px;height:229px;opacity:.5}
+footer{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--plum950) 0%,#12071f 100%);border-top:1px solid rgba(198,161,91,.45)}
+footer::before{content:"";position:absolute;inset-inline-start:-46px;bottom:-34px;width:310px;height:229px;opacity:.38;pointer-events:none;transform:scaleX(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 170' fill='none' stroke='%23c6a15b' stroke-width='1'%3E%3Cpath d='M230 170 L120 60 L230 40 Z'/%3E%3Cpath d='M230 170 L60 110 L150 20'/%3E%3Cpath d='M230 120 L150 170 L90 70'/%3E%3Cpath d='M230 170 L170 90 L230 90'/%3E%3Cpath d='M190 170 L120 60 L60 170'/%3E%3Cpath d='M230 60 L170 90 L190 170'/%3E%3C/svg%3E") center/contain no-repeat}
+footer .wrap{position:relative;z-index:2}
+main:not(:has(.contact))+footer{background:linear-gradient(180deg,var(--cream) 0%,#6b548c 20%,var(--plum800) 58%,var(--plum950) 100%);padding-top:56px;border-top:0}
+@media (forced-colors:active){footer::before{display:none}.contact,footer,main:not(:has(.contact))+footer{background:Canvas}}
