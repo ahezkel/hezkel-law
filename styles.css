@@ -84,7 +84,6 @@ details p{padding:0 16px 16px;color:var(--muted)}
 .cert-note{margin:0 0 16px;color:var(--muted);font-size:15px}
 .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cert-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;box-shadow:0 8px 22px rgba(36,17,63,.08)}
-.cert-card:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
 .cert-card button{display:block;width:100%;min-height:48px;padding:0;border:1px solid rgba(176,141,62,.55);border-radius:8px;background:#fff;cursor:zoom-in;overflow:hidden}
 .cert-card img{display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:top center}
 .cert-card figcaption{padding:10px 4px 2px;font-size:15px;line-height:1.45;color:var(--plum900);font-weight:700;text-align:center}
