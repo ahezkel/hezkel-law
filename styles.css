@@ -179,3 +179,12 @@ address{font-style:normal}
 .floatbar,.card,.index-card,.sit,details,.steps li,.checklist li,.facts li,.contact-list li{border:1px solid ButtonText}
 .label .num,.index-num{border:1px solid ButtonText}
 }
+
+/* Seven practice areas, 4+3 on mobile */
+.areas-seven{grid-template-columns:repeat(12,minmax(0,1fr))}
+.areas-seven li{grid-column:span 3}
+.areas-seven li:nth-child(n+5){grid-column:span 4}
+@media (min-width:761px){
+.areas-seven{grid-template-columns:repeat(7,minmax(0,1fr))}
+.areas-seven li,.areas-seven li:nth-child(n+5){grid-column:auto}
+}
